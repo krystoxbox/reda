@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redactionary</title>
+<link rel="stylesheet" href="style.css">
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h2>Redactionary</h2>
+<button onclick="toggleRules()">ZASADY</button>
+<div id="rulesModal" style="display:none; margin-top:15px;">
+<b>Jak grać:</b><br><br>
+1. Encoder wybiera jedno z trzech haseł i tworzy opis.<br>
+2. Sabotażyści wpisują słowa do zakrycia.<br>
+3. Decoder zgaduje hasło.<br><br>
+<b>Punktacja:</b><br>
+Sabotażyści: 2 pkt za unikalne, 1 pkt gdy kilka osób wpisało to samo.<br>
+Przy 1 sabotażyście: 2 pkt za każde trafione słowo.<br>
+Gdy zgadnięto hasło: Sabotażyści 0 pkt.<br>
+Encoder + Decoder: 4 pkt za poprawne hasło.<br>
+Gra do 20 pkt.<br><br>
+
+</div>
+<div id="menu">
+<input id="nameInput" placeholder="Nick">
+<button onclick="create()">Stwórz pokój</button>
+<input id="codeInput" placeholder="Kod pokoju">
+<button onclick="join()">Dołącz</button>
+
+</div>
+
+
+
+<div id="game" style="display:none;">
+<h3 id="roomCodeDisplay"></h3>
+<div id="players"></div>
+<div id="info"></div>
+<div id="content"></div>
+<div id="scores"></div>
+</div>
+
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
